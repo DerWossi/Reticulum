@@ -1,0 +1,11 @@
+services:
+  reticulum:
+    image: ghcr.io/derwossi/reticulum:latest
+    container_name: reticulum
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - reticulum-data:/home/reticulum/.reticulum
+
+volumes:
+  reticulum-data:

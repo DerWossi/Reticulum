@@ -164,6 +164,38 @@ Alternatively, you can use the `pipx` tool to install Reticulum in an isolated e
 pipx install rns
 ```
 
+## Docker
+
+Version tags publish a multi-platform image to GitHub Container Registry at `ghcr.io/derwossi/reticulum`. Once a release image has been published, start it with Docker Compose:
+
+```bash
+docker compose pull
+docker compose up -d
+docker compose logs -f
+```
+
+For public distribution, set the GHCR package visibility to public after its first publication.
+
+The daemon's configuration, identities and other state are stored in the persistent `reticulum-data` volume. The default configuration is created automatically on first startup. Check the daemon with `docker compose exec reticulum rnstatus`.
+
+To edit the generated configuration, copy it out, make changes, and copy it back before restarting:
+
+```bash
+docker compose cp reticulum:/home/reticulum/.reticulum/config ./config
+# Edit ./config
+docker compose cp ./config reticulum:/home/reticulum/.reticulum/config
+docker compose restart
+```
+
+The Compose file uses host networking so Reticulum's default `AutoInterface` can discover peers on the local network. This is supported natively on Linux. On Docker Desktop, enable host networking in Docker Desktop settings; if that is unavailable, use a bridge network and configure an explicit Reticulum interface (such as TCP or UDP) with the corresponding published ports. Serial interfaces also require mapping the host device into the container.
+
+To build the image from the checked-out source instead of pulling it:
+
+```bash
+docker build -t ghcr.io/derwossi/reticulum:latest .
+docker compose up -d
+```
+
 When first started, Reticulum will create a default configuration file, providing basic connectivity to other Reticulum peers that might be locally reachable. The default config file contains a few examples, and references for creating a more complex configuration.
 
 If you have an old version of `pip` on your system, you may need to upgrade it first with `pip install pip --upgrade`. If you no not already have `pip` installed, you can install it using the package manager of your system with `sudo apt install python3-pip` or similar.

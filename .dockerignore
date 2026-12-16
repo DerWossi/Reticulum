@@ -1,0 +1,15 @@
+.git
+.github
+docs
+tests
+Examples
+build
+dist
+*.egg-info
+*.py[cod]
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.data
+*.result
