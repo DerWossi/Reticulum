@@ -168,6 +168,8 @@ pipx install rns
 
 Version tags publish a multi-platform image to GitHub Container Registry at `ghcr.io/derwossi/reticulum`. Once a release image has been published, start it with Docker Compose:
 
+Eine deutschsprachige Schritt-für-Schritt-Anleitung finden Sie in [INSTALLATION.md](INSTALLATION.md).
+
 ```bash
 docker compose pull
 docker compose up -d
