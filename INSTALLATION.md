@@ -18,12 +18,15 @@ Führen Sie die folgenden Befehle in dem Verzeichnis aus, das die Datei
 
 ## 2. Container starten
 
-Laden Sie das Container-Image herunter und starten Sie Reticulum im Hintergrund:
+Erstellen Sie das Container-Image aus dem Repository und starten Sie Reticulum
+im Hintergrund:
 
 ```bash
-docker compose pull
+docker compose build
 docker compose up -d
 ```
+
+Ein Download von GitHub Container Registry ist dafür nicht erforderlich.
 
 Beim ersten Start erzeugt Reticulum automatisch eine Standardkonfiguration.
 Prüfen Sie den Status des Daemons mit:
@@ -68,10 +71,12 @@ docker compose restart reticulum
 
 ## 4. Aktualisieren und beenden
 
-Um ein aktuelles Image zu laden und den Container damit neu zu starten:
+Um Änderungen aus dem Repository zu übernehmen, aktualisieren Sie den Checkout,
+erstellen Sie das Image erneut und starten Sie den Container damit neu:
 
 ```bash
-docker compose pull
+git pull
+docker compose build
 docker compose up -d
 ```
 

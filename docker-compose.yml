@@ -1,6 +1,7 @@
 services:
   reticulum:
     image: ghcr.io/derwossi/reticulum:latest
+    build: .
     container_name: reticulum
     network_mode: host
     restart: unless-stopped

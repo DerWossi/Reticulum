@@ -166,17 +166,17 @@ pipx install rns
 
 ## Docker
 
-Version tags publish a multi-platform image to GitHub Container Registry at `ghcr.io/derwossi/reticulum`. Once a release image has been published, start it with Docker Compose:
+Build the image from the checked-out source and start it with Docker Compose:
 
 Eine deutschsprachige Schritt-für-Schritt-Anleitung finden Sie in [INSTALLATION.md](INSTALLATION.md).
 
 ```bash
-docker compose pull
+docker compose build
 docker compose up -d
 docker compose logs -f
 ```
 
-For public distribution, set the GHCR package visibility to public after its first publication.
+Version tags are configured to publish a multi-platform image to GitHub Container Registry at `ghcr.io/derwossi/reticulum`. Registry pulls require a published image and appropriate package visibility.
 
 The daemon's configuration, identities and other state are stored in the persistent `reticulum-data` volume. The default configuration is created automatically on first startup. Check the daemon with `docker compose exec reticulum rnstatus`.
 
@@ -190,13 +190,6 @@ docker compose restart
 ```
 
 The Compose file uses host networking so Reticulum's default `AutoInterface` can discover peers on the local network. This is supported natively on Linux. On Docker Desktop, enable host networking in Docker Desktop settings; if that is unavailable, use a bridge network and configure an explicit Reticulum interface (such as TCP or UDP) with the corresponding published ports. Serial interfaces also require mapping the host device into the container.
-
-To build the image from the checked-out source instead of pulling it:
-
-```bash
-docker build -t ghcr.io/derwossi/reticulum:latest .
-docker compose up -d
-```
 
 When first started, Reticulum will create a default configuration file, providing basic connectivity to other Reticulum peers that might be locally reachable. The default config file contains a few examples, and references for creating a more complex configuration.
 
